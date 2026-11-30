@@ -1,5 +1,6 @@
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const ADMIN_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
 const MAIN_MENU = {
   inline_keyboard: [
@@ -24,13 +25,23 @@ async function telegram(method, data) {
   return response.json();
 }
 
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).send("Method Not Allowed");
   }
 
-  if (!BOT_TOKEN) {
-    return res.status(500).send("Bot token is not configured");
+  if (!BOT_TOKEN || !ADMIN_CHAT_ID) {
+    return res.status(500).send("Bot settings are missing");
   }
 
   try {
@@ -40,8 +51,32 @@ export default async function handler(req, res) {
 
     if (message) {
       const chatId = message.chat.id;
-      const name = message.from.first_name || "друг";
-      const text = (message.text || "").trim();
+      const user = message.from;
+      const name = user.first_name || "Пользователь";
+      const text = (message.text || message.caption || "").trim();
+
+      // Отправляем администратору информацию о сообщении
+      if (String(chatId) !== String(ADMIN_CHAT_ID)) {
+        const notification =
+          `📩 <b>Новое сообщение от пользователя!</b>\n\n` +
+          `👤 Имя: ${escapeHTML(name)}\n` +
+          `🔗 Username: ${user.username ? "@" + escapeHTML(user.username) : "не указан"}\n` +
+          `🆔 ID: <code>${user.id}</code>\n\n` +
+          `💬 Сообщение: ${escapeHTML(text || "Пользователь отправил файл или медиа")}`;
+
+        await telegram("sendMessage", {
+          chat_id: ADMIN_CHAT_ID,
+          text: notification,
+          parse_mode: "HTML"
+        });
+
+        // Пересылаем оригинальное сообщение
+        await telegram("forwardMessage", {
+          chat_id: ADMIN_CHAT_ID,
+          from_chat_id: chatId,
+          message_id: message.message_id
+        });
+      }
 
       if (text === "/start" || text === "/menu") {
         await telegram("sendMessage", {
@@ -64,7 +99,7 @@ export default async function handler(req, res) {
       const answers = {
         about: "🖤 MonsterVoid — твой универсальный помощник!",
         help: "ℹ️ Я помогу с навигацией, вопросами и обратной связью. Используй кнопки меню.",
-        contact: "📩 Напиши своё обращение следующим сообщением. Мы поможем связаться с администратором.",
+        contact: "📩 Напиши своё обращение следующим сообщением. Мы получим его!",
         profile: `👤 Твой профиль\nИмя: ${callback.from.first_name || "Пользователь"}\nID: ${callback.from.id}`
       };
 
