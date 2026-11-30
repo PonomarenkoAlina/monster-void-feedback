@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Форма обратной связи MonsterVoid">
+  <title>MonsterVoid — обратная связь</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <aside class="intro">
+        <div class="brand-mark">MV</div>
+        <p class="eyebrow">Информационная система</p>
+        <h1>MonsterVoid</h1>
+        <p class="intro-text">Форма обратной связи. Оставьте обращение, и оно будет отправлено администратору в Telegram.</p>
+        <ul>
+          <li>Проверка данных перед отправкой</li>
+          <li>Защищённая передача через HTTPS</li>
+          <li>Уведомления в Telegram</li>
+        </ul>
+        <div class="student">
+          <span>Выполнил(а):</span>
+          <strong>Пономаренко Алина Станиславовна</strong>
+          <span>Группа:</span>
+          <strong>4-МД-4</strong>
+        </div>
+      </aside>
+
+      <form id="contact-form" class="form" novalidate>
+        <div class="form-heading">
+          <p class="eyebrow">Связаться с нами</p>
+          <h2>Оставить обращение</h2>
+          <p>Поля со звёздочкой обязательны для заполнения.</p>
+        </div>
+
+        <div class="field">
+          <label for="name">Имя <span>*</span></label>
+          <input id="name" name="name" type="text" minlength="2" maxlength="60"
+                 autocomplete="name" placeholder="Ваше имя" required>
+          <small>От 2 до 60 символов.</small>
+        </div>
+
+        <div class="field">
+          <label for="email">Электронная почта <span>*</span></label>
+          <input id="email" name="email" type="email" maxlength="120"
+                 autocomplete="email" placeholder="example@mail.com" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" maxlength="25"
+                 autocomplete="tel" placeholder="+7 900 000-00-00"
+                 pattern="[0-9+() -]{7,25}">
+          <small>Необязательное поле.</small>
+        </div>
+
+        <div class="field">
+          <label for="topic">Тема обращения <span>*</span></label>
+          <select id="topic" name="topic" required>
+            <option value="">Выберите тему</option>
+            <option value="Учебный вопрос">Учебный вопрос</option>
+            <option value="Техническая проблема">Техническая проблема</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="message">Сообщение <span>*</span></label>
+            <small id="message-counter">0 / 1500</small>
+          </div>
+          <textarea id="message" name="message" rows="5" minlength="10"
+                    maxlength="1500" placeholder="Напишите ваше сообщение..." required></textarea>
+          <small>Не менее 10 символов.</small>
+        </div>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Сайт</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="consent">
+          <input id="consent" name="consent" type="checkbox" required>
+          <span>Я согласен(на) на обработку данных для ответа на обращение.</span>
+        </label>
+
+        <button id="submit-button" type="submit">
+          <span class="button-text">Отправить сообщение</span>
+          <span class="button-loader" hidden>Отправка…</span>
+        </button>
+        <p id="cooldown" class="cooldown" hidden></p>
+        <div id="form-status" class="status" role="status" aria-live="polite"></div>
+        <p class="bot-link">Telegram-бот: <a href="https://t.me/MonsterVoidBot" target="_blank" rel="noopener">@MonsterVoidBot</a></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

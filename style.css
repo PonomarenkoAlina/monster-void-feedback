@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+  --bg: #090b12;
+  --panel: #111522;
+  --panel-2: #171d2d;
+  --text: #f3f5fb;
+  --muted: #9aa5ba;
+  --accent: #9b6cff;
+  --accent-2: #6b4bd8;
+  --line: #2b3348;
+  --success-bg: #123326;
+  --success: #9ce7bd;
+  --error-bg: #3a1c28;
+  --error: #ffb4c1;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-width: 320px; min-height: 100vh; color: var(--text);
+  background: radial-gradient(circle at 15% 10%, #33205d 0, transparent 34rem),
+              radial-gradient(circle at 90% 90%, #152b50 0, transparent 30rem), var(--bg);
+}
+.page { min-height: 100vh; display: grid; place-items: center; padding: 36px 18px; }
+.card {
+  width: min(1020px, 100%); display: grid; grid-template-columns: .85fr 1.15fr;
+  overflow: hidden; border: 1px solid #30364b; border-radius: 26px;
+  background: rgba(17,21,34,.96); box-shadow: 0 28px 90px rgba(0,0,0,.42);
+}
+.intro {
+  padding: 48px 42px; background: linear-gradient(155deg, #21183d, #171d35 65%, #13243b);
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.brand-mark {
+  width: 58px; height: 58px; display: grid; place-items: center; border-radius: 18px;
+  color: white; font-size: 19px; font-weight: 900; letter-spacing: -1px;
+  background: linear-gradient(135deg, #b18aff, #6046c9); box-shadow: 0 10px 28px #7654d655;
+}
+.eyebrow { color: #b99aff; text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 800; }
+.intro .eyebrow { margin: 34px 0 10px; }
+h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -.06em; }
+.intro-text { color: #c1c8d8; line-height: 1.7; max-width: 340px; }
+ul { padding-left: 20px; color: #d7d9e8; line-height: 2; margin: 22px 0 34px; }
+.student { margin-top: auto; padding-top: 24px; border-top: 1px solid #ffffff20; width: 100%; display: grid; gap: 7px; }
+.student span { color: var(--muted); font-size: .82rem; }
+.student strong { font-size: .92rem; margin-bottom: 10px; }
+.form { padding: 46px 48px; display: grid; gap: 17px; }
+.form-heading .eyebrow { margin: 0 0 8px; }
+h2 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: -.04em; }
+.form-heading p:last-child { color: var(--muted); margin: 0 0 5px; font-size: .9rem; }
+.field { display: grid; gap: 7px; }
+label { font-weight: 650; font-size: .92rem; }
+label > span, .field label span { color: #ff8da5; }
+input, textarea, select {
+  width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px;
+  color: var(--text); background: #0c101b; font: inherit; outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+select { color-scheme: dark; }
+textarea { resize: vertical; min-height: 120px; }
+input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #9b6cff25; }
+small, .label-row small { color: var(--muted); font-size: .78rem; }
+.label-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.consent { display: flex; align-items: flex-start; gap: 10px; color: #c7cede; font-size: .85rem; line-height: 1.5; }
+.consent input { width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); flex: 0 0 auto; }
+button {
+  border: 0; border-radius: 12px; padding: 15px 20px; color: white;
+  background: linear-gradient(100deg, var(--accent-2), var(--accent));
+  font: inherit; font-weight: 800; cursor: pointer; transition: transform .15s, opacity .2s;
+}
+button:hover:not(:disabled) { transform: translateY(-1px); }
+button:disabled { opacity: .6; cursor: wait; }
+.status { display: none; padding: 13px 14px; border-radius: 12px; line-height: 1.45; font-size: .9rem; }
+.status.visible { display: block; }
+.status.success { color: var(--success); background: var(--success-bg); }
+.status.error { color: var(--error); background: var(--error-bg); }
+.cooldown { color: #d4c3ff; text-align: center; margin: -8px 0 0; font-size: .85rem; }
+.bot-link { color: var(--muted); font-size: .82rem; text-align: center; margin: 0; }
+a { color: #c3a6ff; }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 760px) {
+  .card { grid-template-columns: 1fr; }
+  .intro { padding: 32px 28px; }
+  .intro ul { margin-bottom: 22px; }
+  .student { margin-top: 8px; }
+  .form { padding: 32px 26px; }
+}
